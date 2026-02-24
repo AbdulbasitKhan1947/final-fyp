@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthTrack AI | Find Doctors</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>HealthTrack<span class="logo-ai">AI</span></span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="user-profile"><!-- Profile Dropdown -->
+<div class="profile-dropdown" id="profileDropdown">
+    <div class="profile-header">
+        <div class="avatar">OU</div>
+        <div class="profile-info">
+            <h4>Obaid Ullah</h4>
+            <p>Patient Account</p>
+        </div>
+    </div>
+    
+    <div class="profile-menu">
+        <a href="#" class="profile-menu-item" onclick="viewProfile()">
+            <i class="fas fa-user"></i>
+            <span>My Profile</span>
+        </a>
+        
+        <a href="#" class="profile-menu-item" onclick="editProfile()">
+            <i class="fas fa-edit"></i>
+            <span>Edit Profile</span>
+        </a>
+        
+        <a href="#" class="profile-menu-item" onclick="changePassword()">
+            <i class="fas fa-lock"></i>
+            <span>Change Password</span>
+        </a>
+        
+        <div class="profile-menu-divider"></div>
+        
+        <a href="#" class="profile-menu-item" onclick="logout()" style="color: var(--danger);">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+</div>
+                <div class="avatar">OU</div>
+                <div class="user-info">
+                    <div class="user-name">Obaid Ullah</div>
+                    <div class="user-role">Patient</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+<!-- Overlay to close dropdown -->
+<div class="profile-dropdown-overlay" id="profileOverlay" onclick="closeProfileDropdown()"></div>
+    <!-- Sidebar - SAME FOR ALL PAGES -->
+<nav class="sidebar" id="sidebar">
+    <ul class="sidebar-nav">
+        <li class="nav-item">
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="symptom-checker.html" class="nav-link">
+                <i class="fas fa-stethoscope"></i>
+                <span>Symptom Checker</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="doctor-recommend.html" class="nav-link">
+                <i class="fas fa-user-md"></i>
+                <span>Find Doctors</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="appointment.html" class="nav-link">
+                <i class="fas fa-calendar-check"></i>
+                <span>Appointments</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="chatbot.html" class="nav-link">
+                <i class="fas fa-robot"></i>
+                <span>AI Assistant</span>
+            </a>
+        </li>
+        
+        <!-- Divider -->
+        <li class="nav-item">
+            <div class="nav-divider"></div>
+        </li>
+        
+        <!-- Logout -->
+        <li class="nav-item">
+            <a href="#" class="nav-link" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="page-header">
+            <h1><i class="fas fa-user-md"></i> Find Doctors in Haripur</h1>
+            <p>Browse and book appointments with qualified healthcare professionals</p>
+        </div>
+<!-- Add this after the page-header div -->
+<div class="search-section" style="margin-bottom: 20px;">
+    <div class="search-box" style="display: flex; gap: 10px;">
+        <input type="text" 
+               id="doctorSearch" 
+               class="form-control" 
+               placeholder="Search by doctor name, specialty, or hospital..."
+               style="flex: 1; padding: 12px;">
+        <button class="btn btn-primary" onclick="searchDoctors()">
+            <i class="fas fa-search"></i> Search
+        </button>
+    </div>
+</div>
+        <!-- Filter Section -->
+        <div class="filters-section">
+            <div class="filter-group">
+                <label for="specialtyFilter">
+                    <i class="fas fa-stethoscope"></i> Filter by Specialty
+                </label>
+                <select id="specialtyFilter" onchange="filterDoctors()">
+                    <option value="">All Specialties</option>
+                    <option value="General Physician">General Physician</option>
+                    <option value="Pediatrics">Pediatrics</option>
+                    <option value="Orthopedics">Orthopedics</option>
+                    <option value="Gynecology">Gynecology</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Dermatology">Dermatology</option>
+                    <option value="Neurology">Neurology</option>
+                    <option value="Gastroenterology">Gastroenterology</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="availabilityFilter">
+                    <i class="fas fa-clock"></i> Availability
+                </label>
+                <select id="availabilityFilter" onchange="filterDoctors()">
+                    <option value="">Any Time</option>
+                    <option value="today">Today</option>
+                    <option value="tomorrow">Tomorrow</option>
+                    <option value="this_week">This Week</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Doctors List -->
+        <div class="doctors-grid" id="doctorsGrid">
+            <!-- Doctors will be loaded by JavaScript -->
+        </div>
+        
+        <div class="no-results hidden" id="noResults" style="text-align: center; padding: 40px;">
+            <i class="fas fa-search" style="font-size: 3rem; color: var(--gray); margin-bottom: 20px;"></i>
+            <h3>No doctors found</h3>
+            <p>Try adjusting your filters</p>
+        </div>
+    </main>
+
+    <!-- Time Slots Modal -->
+    <div class="time-slots-modal" id="timeSlotsModal">
+        <div class="time-slots-content">
+            <div class="time-slots-header">
+                <h3>Select Time Slot</h3>
+                <button class="btn btn-link" onclick="closeTimeSlots()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <h4 id="selectedDoctorName"></h4>
+            <p id="selectedDoctorSpecialty"></p>
+            
+            <div class="time-slots-grid" id="timeSlotsGrid">
+                <!-- Time slots will be populated here -->
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <button class="btn btn-primary" onclick="confirmBooking()">
+                    <i class="fas fa-calendar-check"></i>
+                    Confirm Booking
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="doctor-recommend.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

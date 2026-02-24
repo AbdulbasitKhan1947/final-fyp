@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>API Connection Test</h1>
+    <button onclick="testAPI()">Test API Connection</button>
+    <button onclick="testPrediction()">Test Prediction</button>
+    <pre id="result"></pre>
+
+    <script>
+        const API_URL = 'http://localhost:5000';
+
+        async function testAPI() {
+            try {
+                const res = await fetch(`${API_URL}/api/ai/status`);
+                const data = await res.json();
+                document.getElementById('result').innerText = 
+                    JSON.stringify(data, null, 2);
+            } catch (err) {
+                document.getElementById('result').innerText = 'Error: ' + err;
+            }
+        }
+
+        async function testPrediction() {
+            try {
+                const res = await fetch(`${API_URL}/api/ai/predict`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        symptoms: ['itching', 'skin rash', 'fatigue'] 
+                    })
+                });
+                const data = await res.json();
+                document.getElementById('result').innerText = 
+                    JSON.stringify(data, null, 2);
+            } catch (err) {
+                document.getElementById('result').innerText = 'Error: ' + err;
+            }
+        }
+    </script>
+</body>
+</html>

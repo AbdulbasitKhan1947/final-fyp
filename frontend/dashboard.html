@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthTrack AI | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>HealthTrack<span class="logo-ai">AI</span></span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="user-profile">
+                <!-- Profile Dropdown -->
+<div class="profile-dropdown" id="profileDropdown">
+    <div class="profile-header">
+        <div class="avatar">OU</div>
+        <div class="profile-info">
+            <h4>Obaid Ullah</h4>
+            <p>Patient Account</p>
+        </div>
+    </div>
+    
+    <div class="profile-menu">
+        <a href="#" class="profile-menu-item" onclick="viewProfile()">
+            <i class="fas fa-user"></i>
+            <span>My Profile</span>
+        </a>
+        
+        <a href="#" class="profile-menu-item" onclick="editProfile()">
+            <i class="fas fa-edit"></i>
+            <span>Edit Profile</span>
+        </a>
+        
+        <a href="#" class="profile-menu-item" onclick="changePassword()">
+            <i class="fas fa-lock"></i>
+            <span>Change Password</span>
+        </a>
+        
+        <div class="profile-menu-divider"></div>
+        
+        <a href="#" class="profile-menu-item" onclick="logout()" style="color: var(--danger);">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+</div>
+                <div class="avatar">OU</div>
+                <div class="user-info">
+                    <div class="user-name">Obaid Ullah</div>
+                    <div class="user-role">Patient</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+<!-- Overlay to close dropdown -->
+<div class="profile-dropdown-overlay" id="profileOverlay" onclick="closeProfileDropdown()"></div>
+    <!-- Sidebar - SAME FOR ALL PAGES -->
+<nav class="sidebar" id="sidebar">
+    <ul class="sidebar-nav">
+        <li class="nav-item">
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="symptom-checker.html" class="nav-link">
+                <i class="fas fa-stethoscope"></i>
+                <span>Symptom Checker</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="doctor-recommend.html" class="nav-link">
+                <i class="fas fa-user-md"></i>
+                <span>Find Doctors</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="appointment.html" class="nav-link">
+                <i class="fas fa-calendar-check"></i>
+                <span>Appointments</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="chatbot.html" class="nav-link">
+                <i class="fas fa-robot"></i>
+                <span>AI Assistant</span>
+            </a>
+        </li>
+        
+        <!-- Divider -->
+        <li class="nav-item">
+            <div class="nav-divider"></div>
+        </li>
+        
+        <!-- Logout -->
+        <li class="nav-item">
+            <a href="#" class="nav-link" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h1>Welcome back, Obaid!</h1>
+            <p>Your health dashboard with quick access to all features.</p>
+        </section>
+
+        <!-- Health Stats -->
+        <div class="health-stats">
+            <div class="stat-card">
+                <div class="stat-icon primary">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Upcoming Appointments</h3>
+                    <div class="stat-number">2</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon secondary">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Symptom Checks</h3>
+                    <div class="stat-number">7</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon warning">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Consulted Doctors</h3>
+                    <div class="stat-number">3</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon info">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Days Active</h3>
+                    <div class="stat-number">28</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-grid">
+                <a href="symptom-checker.html" class="action-btn">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Check Symptoms</span>
+                    <small>Get health assessment</small>
+                </a>
+                
+                <a href="doctor-recommend.html" class="action-btn">
+                    <i class="fas fa-search"></i>
+                    <span>Find a Doctor</span>
+                    <small>Book appointment now</small>
+                </a>
+                
+                <a href="appointment.html" class="action-btn">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>My Appointments</span>
+                    <small>View & manage bookings</small>
+                </a>
+                
+                <a href="chatbot.html" class="action-btn">
+                    <i class="fas fa-comment-medical"></i>
+                    <span>Ask AI Assistant</span>
+                    <small>24/7 health support</small>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

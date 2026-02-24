@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthTrack AI | My Appointments - Haripur</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>HealthTrack<span class="logo-ai">AI</span></span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="user-profile">
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="profile-header">
+                        <div class="avatar">OU</div>
+                        <div class="profile-info">
+                            <h4>Obaid Ullah</h4>
+                            <p>Patient Account</p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-menu">
+                        <a href="#" class="profile-menu-item" onclick="viewProfile()">
+                            <i class="fas fa-user"></i>
+                            <span>My Profile</span>
+                        </a>
+                        
+                        <a href="#" class="profile-menu-item" onclick="editProfile()">
+                            <i class="fas fa-edit"></i>
+                            <span>Edit Profile</span>
+                        </a>
+                        
+                        <a href="#" class="profile-menu-item" onclick="changePassword()">
+                            <i class="fas fa-lock"></i>
+                            <span>Change Password</span>
+                        </a>
+                        
+                        <div class="profile-menu-divider"></div>
+                        
+                        <a href="#" class="profile-menu-item" onclick="logout()" style="color: var(--danger);">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="avatar">OU</div>
+                <div class="user-info">
+                    <div class="user-name">Obaid Ullah</div>
+                    <div class="user-role">Patient</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Overlay to close dropdown -->
+    <div class="profile-dropdown-overlay" id="profileOverlay" onclick="closeProfileDropdown()"></div>
+    
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <ul class="sidebar-nav">
+            <li class="nav-item">
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="symptom-checker.html" class="nav-link">
+                    <i class="fas fa-stethoscope"></i>
+                    <span>Symptom Checker</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="doctor-recommend.html" class="nav-link">
+                    <i class="fas fa-user-md"></i>
+                    <span>Find Doctors</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="appointment.html" class="nav-link active">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Appointments</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="chatbot.html" class="nav-link">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Assistant</span>
+                </a>
+            </li>
+            
+            <li class="nav-item">
+                <div class="nav-divider"></div>
+            </li>
+            
+            <li class="nav-item">
+                <a href="#" class="nav-link" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="page-header">
+            <h1><i class="fas fa-calendar-check"></i> My Appointments - Haripur</h1>
+            <p>View and manage your appointments with Haripur's top doctors</p>
+        </div>
+
+        <!-- Appointment Stats -->
+        <div class="appointment-stats" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px;">
+            <div class="stat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Total Appointments</h3>
+                    <div class="stat-number" id="totalAppointments">0</div>
+                </div>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Upcoming</h3>
+                    <div class="stat-number" id="upcomingAppointments">0</div>
+                </div>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+                <div class="stat-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Completed</h3>
+                    <div class="stat-number" id="completedAppointments">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="appointment-filters" style="display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid var(--gray-light); padding-bottom: 10px;">
+            <button class="filter-btn active" onclick="filterAppointments('all')" id="filterAll">All Appointments</button>
+            <button class="filter-btn" onclick="filterAppointments('upcoming')" id="filterUpcoming">Upcoming</button>
+            <button class="filter-btn" onclick="filterAppointments('completed')" id="filterCompleted">Completed</button>
+            <button class="filter-btn" onclick="filterAppointments('cancelled')" id="filterCancelled">Cancelled</button>
+        </div>
+
+        <!-- Appointment Actions -->
+        <div style="margin-bottom: 30px; display: flex; gap: 15px;">
+            <a href="doctor-recommend.html" class="btn btn-primary">
+                <i class="fas fa-plus"></i>
+                Book New Appointment
+            </a>
+            <button class="btn btn-outline" onclick="exportAppointments()">
+                <i class="fas fa-download"></i>
+                Export Appointments
+            </button>
+        </div>
+
+        <!-- Appointments List -->
+        <div class="appointments-container" id="appointmentsContainer">
+            <div class="appointments-list" id="appointmentsList">
+                <!-- Appointments will be loaded by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="no-appointments hidden" id="noAppointments" style="text-align: center; padding: 60px;">
+            <i class="fas fa-calendar-times" style="font-size: 3rem; color: var(--gray); margin-bottom: 20px;"></i>
+            <h3>No appointments booked yet</h3>
+            <p>Book your first appointment with a doctor in Haripur</p>
+            <a href="doctor-recommend.html" class="btn btn-primary" style="margin-top: 20px;">
+                <i class="fas fa-search"></i>
+                Find Doctors in Haripur
+            </a>
+        </div>
+
+        <!-- Reschedule Modal -->
+        <div class="modal" id="rescheduleModal" style="display: none;">
+            <div class="modal-content" style="background: white; padding: 30px; border-radius: 15px; max-width: 500px; margin: 50px auto;">
+                <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3>Reschedule Appointment</h3>
+                    <button class="btn btn-link" onclick="closeModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="rescheduleDoctorInfo"></div>
+                
+                <div class="form-group">
+                    <label>Select New Date</label>
+                    <input type="date" id="newAppointmentDate" class="form-control" min="">
+                </div>
+                
+                <div class="form-group">
+                    <label>Select New Time</label>
+                    <select id="newAppointmentTime" class="form-control">
+                        <option value="09:00 AM">09:00 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="02:00 PM">02:00 PM</option>
+                        <option value="03:00 PM">03:00 PM</option>
+                        <option value="04:00 PM">04:00 PM</option>
+                        <option value="05:00 PM">05:00 PM</option>
+                    </select>
+                </div>
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="confirmReschedule()">
+                        <i class="fas fa-calendar-check"></i>
+                        Confirm Reschedule
+                    </button>
+                    <button class="btn btn-outline" onclick="closeModal()">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="appointment.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthTrack AI | Symptom Checker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>HealthTrack<span class="logo-ai">AI</span></span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="user-profile"><!-- Profile Dropdown -->
+<div class="profile-dropdown" id="profileDropdown">
+    <div class="profile-header">
+        <div class="avatar">OU</div>
+        <div class="profile-info">
+            <h4>Obaid Ullah</h4>
+            <p>Patient Account</p>
+        </div>
+    </div>
+    
+    <div class="profile-menu">
+        <a href="#" class="profile-menu-item" onclick="viewProfile()">
+            <i class="fas fa-user"></i>
+            <span>My Profile</span>
+        </a>
+        
+        <a href="#" class="profile-menu-item" onclick="editProfile()">
+            <i class="fas fa-edit"></i>
+            <span>Edit Profile</span>
+        </a>
+        
+        <a href="#" class="profile-menu-item" onclick="changePassword()">
+            <i class="fas fa-lock"></i>
+            <span>Change Password</span>
+        </a>
+        
+        <div class="profile-menu-divider"></div>
+        
+        <a href="#" class="profile-menu-item" onclick="logout()" style="color: var(--danger);">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+</div>
+                <div class="avatar">OU</div>
+                <div class="user-info">
+                    <div class="user-name">Obaid Ullah</div>
+                    <div class="user-role">Patient</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+<!-- Overlay to close dropdown -->
+<div class="profile-dropdown-overlay" id="profileOverlay" onclick="closeProfileDropdown()"></div>
+    <!-- Sidebar - SAME FOR ALL PAGES -->
+<nav class="sidebar" id="sidebar">
+    <ul class="sidebar-nav">
+        <li class="nav-item">
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="symptom-checker.html" class="nav-link active">
+                <i class="fas fa-stethoscope"></i>
+                <span>Symptom Checker</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="doctor-recommend.html" class="nav-link">
+                <i class="fas fa-user-md"></i>
+                <span>Find Doctors</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="appointment.html" class="nav-link">
+                <i class="fas fa-calendar-check"></i>
+                <span>Appointments</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="chatbot.html" class="nav-link">
+                <i class="fas fa-robot"></i>
+                <span>AI Assistant</span>
+            </a>
+        </li>
+        
+        <!-- Divider -->
+        <li class="nav-item">
+            <div class="nav-divider"></div>
+        </li>
+        
+        <!-- Logout -->
+        <li class="nav-item">
+            <a href="#" class="nav-link" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="symptom-container">
+            <!-- Header -->
+            <div class="symptom-header">
+                <h1><i class="fas fa-stethoscope"></i> AI Symptom Checker</h1>
+                <p>Select your symptoms and get instant AI analysis</p>
+                <div class="disclaimer">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>This is not a medical diagnosis. Always consult a doctor.</span>
+                </div>
+            </div>
+
+            <!-- Symptom Selection - Scrollable List -->
+<div class="symptom-selection">
+    <h2>Select Your Symptoms</h2>
+    <p>Click on symptoms to add them:</p>
+    
+    <!-- Search/Filter Box -->
+    <div class="symptom-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="symptomSearch" placeholder="Search symptoms..." onkeyup="filterSymptoms()">
+    </div>
+    
+    <!-- Scrollable Symptoms Container -->
+    <div class="symptoms-scroll-container" id="symptomsScrollContainer">
+        <div class="symptoms-list" id="symptomsList">
+            <!-- Symptoms will be loaded here by JavaScript -->
+        </div>
+    </div>
+    
+    <!-- Quick Category Filters -->
+    <div class="symptom-filters">
+        <button class="filter-chip active" onclick="filterByCategory('all')">All</button>
+        <button class="filter-chip" onclick="filterByCategory('common')">Common</button>
+        <button class="filter-chip" onclick="filterByCategory('pain')">Pain</button>
+        <button class="filter-chip" onclick="filterByCategory('respiratory')">Respiratory</button>
+        <button class="filter-chip" onclick="filterByCategory('digestive')">Digestive</button>
+        <button class="filter-chip" onclick="filterByCategory('skin')">Skin</button>
+    </div>
+</div>
+
+<!-- Selected Symptoms Counter -->
+<div class="selected-counter" id="selectedCounter">
+    <span id="selectedCount">0</span> symptoms selected
+</div>
+
+<!-- Selected Symptoms Tags -->
+<div class="selected-symptoms" id="selectedSymptoms" style="display: none;">
+    <h3>Selected Symptoms:</h3>
+    <div class="selected-tags" id="selectedTags">
+        <!-- Selected symptoms will appear here -->
+    </div>
+    <button class="btn btn-link" onclick="clearAllSymptoms()" style="margin-top: 10px;">
+        <i class="fas fa-times-circle"></i> Clear All
+    </button>
+</div>
+
+            <!-- Selected Symptoms -->
+            <div class="selected-symptoms" id="selectedSymptoms" style="display: none;">
+                <h3>Selected Symptoms:</h3>
+                <div class="selected-tags" id="selectedTags">
+                    <!-- Selected symptoms will appear here -->
+                </div>
+            </div>
+
+            <!-- Analyze Buttons -->
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="analyzeSymptoms()" id="analyzeBtn" style="flex: 1;">
+                    <i class="fas fa-stethoscope"></i>
+                    Analyze Symptoms
+                </button>
+                <button class="btn btn-ai" onclick="checkWithAI()" id="aiCheckBtn" style="flex: 1;">
+                    <i class="fas fa-robot"></i>
+                    Check with AI
+                </button>
+            </div>
+
+            <!-- AI Analysis Results -->
+            <div class="ai-analysis" id="analysisResults">
+                <div class="analysis-header">
+                    <h2><i class="fas fa-robot"></i> AI Analysis Results</h2>
+                    <div class="ai-confidence" id="confidenceLevel">85% Confidence</div>
+                </div>
+                
+                <div class="analysis-summary">
+                    <p id="analysisSummary">Based on your symptoms, our AI analysis suggests:</p>
+                </div>
+
+                <!-- Possible Conditions -->
+                <div class="conditions-section">
+                    <h3>Possible Condition</h3>
+                    <div class="conditions-list" id="conditionsList">
+                        <!-- Conditions will be populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Recommended Doctors -->
+                <div class="available-doctors" id="recommendedDoctors">
+                    <h4><i class="fas fa-user-md"></i> Available Doctors</h4>
+                    <p id="doctorSpecialtyText">Based on your symptoms, we recommend:</p>
+                    <div class="doctor-suggestion-list" id="doctorList">
+                        <!-- Doctors will be populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Next Steps -->
+                <div class="next-steps" style="margin-top: 20px; display: flex; gap: 10px;">
+                    <button class="btn btn-outline" onclick="checkSymptomsAgain()">
+                        <i class="fas fa-redo"></i>
+                        Check Again
+                    </button>
+                    <a href="doctor-recommend.html" class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                        Find More Doctors
+                    </a>
+                </div>
+            </div>
+
+            <!-- ===== AI INTEGRATION DIVS ===== -->
+            <!-- These divs will display the enhanced AI results -->
+            <div id="ai-results" style="display: none;"></div>
+            <div id="doctor-recommendations" style="display: none;"></div>
+            <div id="ai-history" style="display: none;"></div>
+
+            <!-- Symptom Categories for Quick Selection -->
+            <div class="symptom-categories" id="symptom-categories"></div>
+
+            <!-- Loading State -->
+            <div class="loading hidden" id="loading">
+                <div class="spinner"></div>
+                <h3>AI is analyzing your symptoms...</h3>
+            </div>
+        </div>
+    </main>
+
+    <!-- Time Slots Modal -->
+    <div class="time-slots-modal" id="timeSlotsModal">
+        <div class="time-slots-content">
+            <div class="time-slots-header">
+                <h3>Select Time Slot</h3>
+                <button class="btn btn-link" onclick="closeTimeSlots()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <h4 id="selectedDoctorName"></h4>
+            <p id="selectedDoctorSpecialty"></p>
+            
+            <div class="time-slots-grid" id="timeSlotsGrid">
+                <!-- Time slots will be populated here -->
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <button class="btn btn-primary" onclick="confirmBooking()">
+                    <i class="fas fa-calendar-check"></i>
+                    Confirm Booking
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="symptom-checker.js"></script>
+    <script src="dashboard.js"></script>
+    
+    <!-- AI Integration Script -->
+    <script>
+        // AI Integration - Make sure API is available
+        const API_BASE_URL = 'http://localhost:5000'; // Change this to your deployed API URL
+        
+        // Check AI status on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add active class to current page
+            const currentPage = window.location.pathname.split('/').pop() || 'symptom-checker.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Check AI service status
+            fetch(`${API_BASE_URL}/api/ai/status`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        console.log('✅ AI Service Ready');
+                        // Add status indicator
+                        const statusDiv = document.createElement('div');
+                        statusDiv.className = 'ai-status-bar';
+                        statusDiv.innerHTML = `
+                            <span>🤖 AI Symptom Checker Ready</span>
+                            <span>${data.model.symptoms_count} symptoms • ${data.model.diseases_count} diseases</span>
+                        `;
+                        document.querySelector('.symptom-header').appendChild(statusDiv);
+                    }
+                })
+                .catch(err => {
+                    console.warn('⚠️ AI Service not available. Using fallback mode.');
+                });
+        });
+    </script>
+</body>
+</html>
